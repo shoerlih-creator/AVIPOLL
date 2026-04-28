@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Daniel Gil</title>
+    <style>
+        /* Estilo base inspirado en tu diseño previo */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* Evita que la página se deslice */
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1000px; /* Más ancho para que quepan columnas */
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .input-base {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px dashed #ff453a;
+        }
+
+        input[type="number"] {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #ff453a;
+            color: #32d74b;
+            font-size: 1.8em;
+            width: 120px;
+            text-align: center;
+            outline: none;
+        }
+
+        /* CUADRÍCULA MÁGICA: Aquí es donde se divide en columnas */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Crea 2 columnas iguales */
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .product-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 8px 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #ff453a;
+            font-size: 0.9em;
+        }
+
+        .price {
+            color: #32d74b;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.7em;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        /* Si la pantalla es muy pequeña (celular), usa una columna pero encogida */
+        @media (max-width: 600px) {
+            .product-grid { grid-template-columns: 1fr; gap: 5px; }
+            .product-item { padding: 5px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2 style="margin:0">PRECIOS EN AVIPOLL🐓</h2>
+    </div>
+    
+    <div class="input-base">
+        <span style="font-size: 0.8em; display:block;">PRECIO POLLO MERCADO C/M</span>
+        S/ <input type="number" id="baseValue" value="9.00" step="0.10" oninput="calcular()">
+    </div>
+
+    <div class="product-grid" id="gridContainer">
+        </div>
+
+    <div class="footer">
+        Los precios se ajustan automáticamente según el valor base.
+    </div>
+</div>
+
+<script>
+    // Factores ajustados para que cuadren con tus cálculos
+    const factores = [
+        { n: "Pollos sin menudencia", f: 1.111 },
+        { n: "Pierna con Encuentro", f: 1.222 },
+        { n: "Piernitas", f: 1.2777 },
+        { n: "Encuentro", f: 1.2777 },
+        { n: "Alas", f: 1.333 },
+        { n: "Pechuga con hueso", f: 1.167 },
+        { n: "Pechuga sin hueso", f: 1.444 },
+        { n: "Menudencia", f: 0.555 },
+        { n: "Milanesa", f: 1.577 },
+        { n: "Carne Molida", f: 1.588 }
+    ];
+
+    function calcular() {
+        const base = parseFloat(document.getElementById('baseValue').value) || 0;
+        const container = document.getElementById('gridContainer');
+        container.innerHTML = '';
+
+        factores.forEach(p => {
+            const total = (base * p.f).toFixed(2);
+            const div = document.createElement('div');
+            div.className = 'product-item';
+            div.innerHTML = `
+                <span>${p.n}</span>
+                <span class="price">S/ ${total}</span>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    // Iniciar
+    calcular();
+</script>
+
+</body>
+</html>
+
